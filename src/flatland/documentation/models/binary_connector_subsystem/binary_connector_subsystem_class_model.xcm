@@ -1,26 +1,25 @@
-/// Flatland Binary Connector Subsystem
-/// Executable model markup
 metadata
     Title : Flatland Binary Connector Subsystem Class Diagram
     Author : Leon Starr
     Document ID : mint.flatland.td.3a
-    Version : 0.2.1
-    Modification date : April 20, 2021
+    Version : 0.2.2
+    Modification date : November 22, 2026
     Organization : Model Integration, LLC / www.modelint.com
     Copyright notice > MIT
     Organization logo > mint
-subsystem Binary Connector
+domain Flatland, FLAT
+subsystem Binary Connector, BCON 100-124
 class Anchored Binary Stem
 attributes
-    ID {I, R65, R109}
-    Connector {I, R65, R109}
+    ID : Stem ID {I, R65, R109}
+    Connector : Connector ID {I, R65, R109}
 --
 class Bend
 attributes
-    T location {I, R111}
-    P location {I2, R111}
-    Path {I3, R112}
-    Connector {I3, R111, R112}
+    T location : Position {I, R111}
+    P location : Position {I2, R111}
+    Path : Ordinal {I3, R112}
+    Connector : Connector ID {I3, R111, R112}
 --
 class Bending Binary Connector
 attributes
@@ -30,124 +29,145 @@ attributes
 --
 class Binary Connector
 attributes
-    ID {I, R69}
+    ID : Connector ID {I, R69}
 --
 class Binary Stem
 attributes
-    ID {I, UR109}
-    Connector {I, UR109}
+    ID : Stem ID {I, R109}
+    Connector : Connector ID {I, R109}
 --
 class Column <import:Node>
 attributes
     Number {I}
+    Orientation {I}
 --
 class Corner
 attributes
-    Location : Position {I*, I2}
-    Connector {I*, R102}
+    Location : Position {I, I2}
+    Connector : Connector ID {I, R102}
 --
 class Counterpart Binary Stem
 attributes
-    ID {I, R101}
-    Connector {I, R101}
+    ID : Stem ID {I, R101}
+    Connector : Connector ID {I, R101}
 --
 class Floating Binary Stem
 attributes
-    ID {I, R109}
-    Connector {I, R65, R109}
+    ID : Stem ID {I, R109}
+    Connector : Connector ID {I, R65, R109}
 --
 class Lane
 attributes
-    Number {I, UR108}
+    Number : Lane Number {I, R108}
     Orientation : Row Column {I}
 --
 class Path
 attributes
-    Connector {I, R107. OR106}
-    Sequence {I, OR106}
-    Lane {R105}
+    Connector : Connector ID {I, R107, OR106}
+    Sequence : Ordinal {I, OR106}
+    Lane : Lane Number {R105}
+    Orientation : Row_Column {R105}
     Rut : Lane Placement
 --
 class Projecting Binary Stem
 attributes
-    ID {I, R101}
-    Connector {I, R101}
+    ID : Stem ID {I, R101}
+    Connector : Connector ID {I, R101}
 --
 class Reflexive Binary Connector
 attributes
-    ID {I, R103, R100}
-    Floating stem {R100}
-    Projecting stem {R100}
+    ID : Connector ID {I, R103, R100}
+    Floating stem : Stem ID {R100}
+    Projecting stem : Stem ID {R100}
 --
 class Row <import:Node>
 attributes
     Number {I}
+    Orientation {I}
 --
 class Straight Binary Connector
 attributes
-    ID {I, R103, R100}
-    Floating stem {R100}
-    Projecting stem {R100}
+    ID : Connector ID {I, R103, R100}
+    Floating stem : Stem ID {R100}
+    Projecting stem : Stem ID {R100}
 --
 class Ternary Stem
 attributes
-    ID {I, R76}
-    Connector {I, R76, R110}
+    ID : Stem ID {I, R76}
+    Connector : Connector ID {I, R76, R110}
 --
 relationships
     R100
     establishes x or y coordinate of, 1 Floating Binary Stem
     gets x or y coordinate from, 1 Projecting Binary Stem
     1 Straight Binary Connector
+    Straight Binary Connector.(ID, Floating stem) -> Floating Binary Stem.(Connector, ID)
 --
     R101
     Anchored Binary Stem +
         Projecting Binary Stem
         Counterpart Binary Stem
+    <subclass>.(ID, Connector) -> Anchored Binary Stem.(ID, Connector)
 --
     R102
     is a right angle turn of, 1 Bending Binary Connector
     turns at right angle on, M Corner
+    Corner.Connector -> Bending Binary Connector.ID
 --
     R103
     Binary Connector +
         Bending Binary Connector
         Reflexive Binary Connector
         Straight Binary Connector
+    <subclass>.ID -> Binary Connector.ID
 --
     R104
     ends line from, 1 Counterpart Binary Stem
     starts line toward, 1 Counterpart Binary Stem
     1 Bending Binary Connector
+    Bending Binary Connector.(ID, Start stem) -> Counterpart Binary Stem.(ID, Connector)
+    Bending Binary Connector.(ID, End stem) -> Counterpart Binary Stem.(ID, Connector)
 --
     R105
     guides, Mc Path
     is guided through, 1 Lane
+    Path.(Lane, Orientation) -> Lane.(Number, Orientation)
+--
+    OR106
+    to p / from p, Path
+    Sequence : I
 --
     R107
     takes, Mc Path
     is taken by, 1 Bending Binary Connector
+    Path.Connector -> Bending Binary Connector.ID
 --
     R108
     Lane +
         Column
         Row
+    <subclass>.(Number, Orientation) -> Lane.(Number, Orienation)
 --
     R109
     Binary Stem +
         Floating Binary Stem
         Anchored Binary Stem
+    <subclass>.(ID, Connector) -> Binary Stem.(ID, Connector)
 --
     R110
     connects to the middle of, 1 Binary Connector
     connnects with, 1c Tertiary Stem
+    Ternary Stem.Connector -> Binary Connector.ID
 --
     R111
     is toward the t anchor, 1c Corner
     is toward the p anchor, 1c Corner
     1 Bend
+    Bend.(Connector, T location) -> Corner.(Connector, Location)
+    Bend.(Connector, P location) -> Corner.(Connector, Location)
 --
     R112
     is drawn along, 1 Path
     determines line of, 1 Bend
+    Bend.(Path, Connector) -> Path.(Sequence, Connector)
 --
