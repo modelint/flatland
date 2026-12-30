@@ -10,6 +10,9 @@ Recommendation: check for the missing connector in `xuml_statemachine_diagram.py
 it the way unmatched normal transitions are already reported. The patch below was tested on a
 scratch copy. No Flatland source has been changed.
 
+**Status (December 30, 2026):** open, deferred to the next Flatland upgrade. It is not fixed in the
+3.0.5 release. See `next_upgrade.md` for the rest of the list.
+
 ---
 
 ## How it happened
@@ -136,8 +139,21 @@ Run against a scratch copy of the 3.0.4 source, using the installed environment'
 | Deletion connector has a name | Accepted | Clear error, exits |
 | `transfer`, `door`, `cabin`, `asl`, `floor-service`, `R53` | Render | Byte-identical SVG |
 
-The pytest suite itself was not run. A regression test would be worth adding: a small layout
+Rechecked on December 30, 2026 against 3.0.5 with xsm-parser 1.2.0:
+
+- The patch still applies cleanly, and the line numbers above are still correct.
+- Changing `+Execute` to `+Old name` in a copy of `transfer.mls` gives the IndexError in 3.0.5 and
+  the clear error with the patch.
+- With the patch, the full pytest suite passes (187 tests) and every test SVG is byte-identical.
+
+No regression test has been written yet. One would be worth adding: a small layout
 with a misnamed initial event, checking for `SystemExit` and for the event name in the log.
+
+---
+
+## Decision needed
+
+Should a name on a deletion connector become an error, as the patch does, or still be accepted?
 
 ---
 
