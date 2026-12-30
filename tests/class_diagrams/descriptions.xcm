@@ -1,0 +1,90 @@
+// Has a description in each place where the xcm grammar permits one
+// Each description includes the word Informal so that a test can verify that none of this text is drawn
+metadata
+    Title : Model with Descriptions
+domain Test, TEST
+subsystem Main, MAIN 1-99
+class Aircraft, AC
+description
+Informal class description with more than one paragraph.
+
+// This comment line is dropped by the parser
+See https://www.modelint.com for a link that includes comment characters.
+identifiers
+Informal identifier description. The tail number is assigned by a civil aviation authority.
+attributes
+    Tail number : ACAO {I}
+    --
+    Informal attribute description.
+
+    It has a second paragraph.
+    --
+    Altitude : Altitude MSL
+    /Airspeed : Knots
+    --
+    Informal description of a derived attribute.
+    --
+--
+class Fixed Wing, FW
+attributes
+    Tail number : ACAO {I, R2}
+    Weight : Category
+--
+class Flight, F
+description
+Informal description with an image. The parser does not require the image file to exist.
+
+<flight-10.png>
+attributes
+    Aircraft : ACAO {I, R1}
+    Pilot : Pilot ID {I2, R1}
+    Flight time : Duration
+--
+class Helicopter, H
+attributes
+    Tail number : ACAO {I, R2}
+    Landing gear : Gear
+--
+class Pilot
+identifiers
+Informal identifier description without any class description.
+attributes
+    ID : Pilot ID {I}
+    Hours flown : Hours = 0
+    --
+    Informal description of an attribute with a default value.
+    --
+--
+class Waypoint
+attributes
+    Number : Nominal {I, OR3}
+    Latitude : Lat
+    Longitude : Long
+--
+relationships
+    R1
+    is flying, 1c Aircraft
+    is flown by, 1c Pilot
+    1 Flight
+    Flight.Aircraft -> Aircraft.Tail number
+    Flight.Pilot -> Pilot.ID
+    --
+    Informal association description.
+    --
+--
+    R2
+    Aircraft +
+        Fixed Wing
+        Helicopter
+    <subclass>.Tail number -> Aircraft.Tail number
+    --
+    Informal generalization description.
+    --
+--
+    OR3
+    after / before, Waypoint
+    Number : I
+    --
+    Informal ordinal description.
+    --
+--
