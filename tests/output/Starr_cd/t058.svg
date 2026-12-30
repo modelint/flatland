@@ -21,10 +21,10 @@
   <text x="481" y="610" font-family="Courier New" font-size="12" fill="rgb(236,10,30)">5</text>
   <text x="15" y="37" font-family="Verdana" font-size="11" fill="rgb(0,64,128)" font-weight="bold">Five Subclasses</text>
   <line stroke="rgb(0,0,0)" stroke-width="1" x1="175.0" y1="374.55" x2="461" y2="374.55" />
-  <line stroke="rgb(0,0,0)" stroke-width="1" x1="285.0" y1="437.6" x2="285.0" y2="374.55" />
   <line stroke="rgb(0,0,0)" stroke-width="1" x1="175.0" y1="437.6" x2="175.0" y2="374.55" />
-  <line stroke="rgb(0,0,0)" stroke-width="1" x1="461" y1="374.55" x2="461" y2="374.55" />
+  <line stroke="rgb(0,0,0)" stroke-width="1" x1="285.0" y1="437.6" x2="285.0" y2="374.55" />
   <line stroke="rgb(0,0,0)" stroke-width="1" x1="395.5" y1="449.3" x2="395.5" y2="374.55" />
+  <line stroke="rgb(0,0,0)" stroke-width="1" x1="461" y1="374.55" x2="461" y2="374.55" />
   <g transform="rotate(270,461,374.55)">
     <polygon stroke="rgb(0,0,0)" stroke-width="1" fill="rgb(255,255,255)" points="453,362.55 461,374.55 469,362.55" />
   </g>

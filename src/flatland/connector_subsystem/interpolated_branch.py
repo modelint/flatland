@@ -3,7 +3,7 @@ interpolated_branch.py
 """
 
 # System
-from typing import Set, TYPE_CHECKING
+from typing import List, TYPE_CHECKING
 
 if TYPE_CHECKING:
     from flatland.connector_subsystem.tree_connector import TreeConnector
@@ -17,7 +17,7 @@ from flatland.datatypes.general_types import Index
 
 
 class InterpolatedBranch(Branch):
-    def __init__(self, order: Index, connector: 'TreeConnector', hanging_stems: Set[AnchoredTreeStem]):
+    def __init__(self, order: Index, connector: 'TreeConnector', hanging_stems: List[AnchoredTreeStem]):
         """
         If the user does not specify any positional information for a Branch, its position
         is interpolated at the midpoint between the opposing Node faces of the hanging
@@ -31,7 +31,7 @@ class InterpolatedBranch(Branch):
 
         :param order: Ordinal value used as index into the Tree Connector branch sequence
         :param connector: The Tree Connector
-        :param hanging_stems: A set of Anchored Tree Stems hanging on the Rut Branch
+        :param hanging_stems: A list of Anchored Tree Stems hanging on the Rut Branch
         """
         # The axis of this branch is either an x or y canvas coordinate value
         # An Interpolated Branch is always drawn between sets of opposing stems
@@ -50,10 +50,10 @@ class InterpolatedBranch(Branch):
 
         # TODO: Handle no opposition (faces all on same side interpolation case)
 
-        downward_stems = {s for s in hanging_stems if s.Node_face == NodeFace.BOTTOM}
+        downward_stems = [s for s in hanging_stems if s.Node_face == NodeFace.BOTTOM]
         axis_orientation = Orientation.Horizontal if downward_stems else Orientation.Vertical
-        high_stems = downward_stems if downward_stems else {s for s in hanging_stems if s.Node_face == NodeFace.LEFT}
-        low_stems = hanging_stems - high_stems
+        high_stems = downward_stems if downward_stems else [s for s in hanging_stems if s.Node_face == NodeFace.LEFT]
+        low_stems = [s for s in hanging_stems if s not in high_stems]
         if not (low_stems and high_stems):
             raise BranchCannotBeInterpolated
         lowest_high_face = min({s.Node.Face_position(s.Node_face) for s in high_stems})

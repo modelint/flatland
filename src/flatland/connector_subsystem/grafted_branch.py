@@ -2,7 +2,7 @@
 grafted_branch.py
 """
 # System
-from typing import Set, TYPE_CHECKING
+from typing import List, TYPE_CHECKING
 
 if TYPE_CHECKING:
     from flatland.connector_subsystem.tree_connector import TreeConnector
@@ -32,7 +32,7 @@ class GraftedBranch(Branch):
 
     """
 
-    def __init__(self, order: Index, connector: 'TreeConnector', hanging_stems: Set[AnchoredTreeStem],
+    def __init__(self, order: Index, connector: 'TreeConnector', hanging_stems: List[AnchoredTreeStem],
                  grafting_stem: AnchoredTreeStem, new_floating_stem: New_Stem):
         """
         Constructor

@@ -4,7 +4,7 @@ branch.py
 
 # System
 import logging
-from typing import Set, TYPE_CHECKING
+from typing import List, TYPE_CHECKING
 
 if TYPE_CHECKING:
     from flatland.connector_subsystem.tree_connector import TreeConnector
@@ -19,7 +19,7 @@ from flatland.datatypes.connection_types import Orientation
 from flatland.datatypes.general_types import Index
 
 class Branch:
-    def __init__(self, order: Index, axis: Coordinate, connector: 'TreeConnector', hanging_stems: Set[AnchoredTreeStem],
+    def __init__(self, order: Index, axis: Coordinate, connector: 'TreeConnector', hanging_stems: List[AnchoredTreeStem],
                  axis_orientation: Orientation):
         """
         Constructor

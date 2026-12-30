@@ -17,9 +17,9 @@
   <text x="270" y="610" font-family="Courier New" font-size="12" fill="rgb(236,10,30)">3</text>
   <text x="15" y="37" font-family="Verdana" font-size="11" fill="rgb(0,64,128)" font-weight="bold">Two Subclasses</text>
   <line stroke="rgb(0,0,0)" stroke-width="1" x1="185.0" y1="554.8" x2="185.0" y2="366.7" />
-  <line stroke="rgb(0,0,0)" stroke-width="1" x1="120" y1="425.85" x2="185.0" y2="425.85" />
   <line stroke="rgb(0,0,0)" stroke-width="1" x1="250" y1="554.8" x2="185.0" y2="554.8" />
   <line stroke="rgb(0,0,0)" stroke-width="1" x1="251.5" y1="366.7" x2="185.0" y2="366.7" />
+  <line stroke="rgb(0,0,0)" stroke-width="1" x1="120" y1="425.85" x2="185.0" y2="425.85" />
   <g transform="rotate(90,120,425.85)">
     <polygon stroke="rgb(0,0,0)" stroke-width="1" fill="rgb(255,255,255)" points="112,413.85 120,425.85 128,413.85" />
   </g>

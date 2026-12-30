@@ -23,11 +23,11 @@
   <text x="385" y="610" font-family="Courier New" font-size="12" fill="rgb(236,10,30)">4</text>
   <text x="15" y="37" font-family="Verdana" font-size="11" fill="rgb(0,64,128)" font-weight="bold">Four Subclasses</text>
   <line stroke="rgb(0,0,0)" stroke-width="1" x1="168.33333333333334" y1="560.65" x2="168.33333333333334" y2="228.8" />
-  <line stroke="rgb(0,0,0)" stroke-width="1" x1="365" y1="286.0" x2="168.33333333333334" y2="286.0" />
-  <line stroke="rgb(0,0,0)" stroke-width="1" x1="245" y1="560.65" x2="168.33333333333334" y2="560.65" />
-  <line stroke="rgb(0,0,0)" stroke-width="1" x1="249.5" y1="386.25" x2="168.33333333333334" y2="386.25" />
-  <line stroke="rgb(0,0,0)" stroke-width="1" x1="120" y1="386.25" x2="168.33333333333334" y2="386.25" />
   <line stroke="rgb(0,0,0)" stroke-width="1" x1="168.33333333333334" y1="228.8" x2="168.33333333333334" y2="228.8" />
+  <line stroke="rgb(0,0,0)" stroke-width="1" x1="365" y1="286.0" x2="168.33333333333334" y2="286.0" />
+  <line stroke="rgb(0,0,0)" stroke-width="1" x1="249.5" y1="386.25" x2="168.33333333333334" y2="386.25" />
+  <line stroke="rgb(0,0,0)" stroke-width="1" x1="245" y1="560.65" x2="168.33333333333334" y2="560.65" />
+  <line stroke="rgb(0,0,0)" stroke-width="1" x1="120" y1="386.25" x2="168.33333333333334" y2="386.25" />
   <g transform="rotate(90,120,386.25)">
     <polygon stroke="rgb(0,0,0)" stroke-width="1" fill="rgb(255,255,255)" points="112,374.25 120,386.25 128,374.25" />
   </g>

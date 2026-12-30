@@ -450,7 +450,7 @@ class XumlClassDiagram:
         # A floating leaf stem is one that aligns itself with the branch axis (rather than hanging from it)
         # See the tech note tn.2 in the documentation for helpful illustrations of all this
 
-        leaf_stems = set()  # The set of leaf stems that we will create and return
+        leaf_stems = []  # The leaf stems that we will create and return, in layout order so that draw order is consistent
         next_branch_graft = None  # We'll look for at most one of these
         floating_leaf_stem = None  # And at most one of these
         graft = preceeding_graft  # If supplied, we have our one and only local graft
@@ -473,7 +473,7 @@ class XumlClassDiagram:
                 sys.exit(1)
             lstem = New_Stem(stem_position='subclass face', semantic='subclass', node=cls.nodes[name],
                              face=NodeFace[lfaces[name]['face']], anchor=anchor, stem_name=None)
-            leaf_stems.add(lstem)
+            leaf_stems.append(lstem)
 
             if lfaces[name]['anchor'] == 'float':
                 floating_leaf_stem = lstem  # Set the one and only anchorless stem for this branch

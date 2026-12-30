@@ -4,7 +4,7 @@ tree_connector.py
 
 # System
 from collections import namedtuple
-from typing import Set, Optional
+from typing import List, Optional
 
 # Model Integration
 from tabletsvg.graphics.text_element import TextElement
@@ -32,7 +32,7 @@ StemGroup = namedtuple('StemGroup', 'hanging_stems grafting_stem new_floating_st
 """
 LeafGroup = namedtuple('LeafGroup', 'hleaves gleaf')
 """
-A set of Anchored Stems where one may be designated as a grafting leaf, see class model R157
+A list of Anchored Stems where one may be designated as a grafting leaf, see class model R157
 
     Attributes
     
@@ -49,7 +49,7 @@ class TreeConnector(Connector):
         Attributes
 
         - Trunk_stem -- This Stem attaches the single Node in the trunk position
-        - Leaf_stems -- The Branch Stems organized as a sequence of sets. Each set connects to the same line segment.
+        - Leaf_stems -- The Branch Stems for all branches, in the order specified by the user
     """
 
     def __init__(self, diagram: Diagram, ctype_name: str, branches: New_Branch_Set,
@@ -93,9 +93,9 @@ class TreeConnector(Connector):
             gstem = unpacked_hanging_stems.gleaf
         # At this point gstem is either the trunk stem, a leaf stem or None
 
-        # Create a set of all AnchoredTreeStem objects in the Trunk Branch, including the Trunk Stem
-        anchored_tree_stems = {s for s in self.Leaf_stems}
-        anchored_tree_stems.add(self.Trunk_stem)
+        # Create a list of all AnchoredTreeStem objects in the Trunk Branch, including the Trunk Stem
+        # (A list, rather than a set, so that the stems are always drawn in the same order)
+        anchored_tree_stems = self.Leaf_stems + [self.Trunk_stem]
 
         trunk_branch_stem_group = StemGroup(
             hanging_stems=anchored_tree_stems,  # Anchored Tree Stem objects
@@ -111,7 +111,7 @@ class TreeConnector(Connector):
 
         for o in branches.offshoot_branches:
             unpacked_hanging_stems = self.unpack_hanging_leaves(new_leaves=o.leaf_stems, new_graft_leaf=o.graft)
-            self.Leaf_stems = self.Leaf_stems.union(unpacked_hanging_stems.hleaves)
+            self.Leaf_stems = self.Leaf_stems + unpacked_hanging_stems.hleaves
             trunk_branch_stem_group = StemGroup(
                 hanging_stems=unpacked_hanging_stems.hleaves,
                 grafting_stem=unpacked_hanging_stems.gleaf,
@@ -135,15 +135,15 @@ class TreeConnector(Connector):
                 this_branch = InterpolatedBranch(order=order, connector=self, hanging_stems=b.hanging_stems)
             self.Branches.append(this_branch)
 
-    def unpack_hanging_leaves(self, new_leaves: Set[New_Stem], new_graft_leaf: Optional[New_Stem]) -> LeafGroup:
+    def unpack_hanging_leaves(self, new_leaves: List[New_Stem], new_graft_leaf: Optional[New_Stem]) -> LeafGroup:
         """
         Unpack all new anchored leaves for a branch
-        :param new_leaves:  A set of new leaf specifications provided by the user
+        :param new_leaves:  A list of new leaf specifications provided by the user
         :param new_graft_leaf: The optional user designated grafting leaf stem for the Branch
         :return: The newly created AnchoredLeafStem objects and an optional reference to one that grafts an
                  offshoot branch
         """
-        hanging_leaves = set()  # Of AnchoredLeafStem objects
+        hanging_leaves = []  # Of AnchoredLeafStem objects
         hanging_graft_leaf = None
         # Create Leaf Stems
         for leaf_stem in new_leaves:
@@ -157,10 +157,10 @@ class TreeConnector(Connector):
                     face=leaf_stem.face,
                     anchor_position=leaf_stem.anchor
                 )
-                hanging_leaves.add(anchored_hanging_leaf)
+                hanging_leaves.append(anchored_hanging_leaf)
                 # Check to see if this is a grafting stem, if so register this newly created leaf as such
                 if not hanging_graft_leaf and leaf_stem == new_graft_leaf:
-                    # There can only be one, so do this assignment at most once per new_leaves set
+                    # There can only be one, so do this assignment at most once per new_leaves list
                     hanging_graft_leaf = anchored_hanging_leaf
         return LeafGroup(hleaves=hanging_leaves, gleaf=hanging_graft_leaf)
 
